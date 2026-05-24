@@ -192,3 +192,27 @@
     }
 
   })();
+
+    /* ── Mobile menu ── */
+    const burger = document.getElementById('nav-burger');
+    const mMenu  = document.getElementById('mobile-menu');
+    if (burger && mMenu) {
+      burger.addEventListener('click', () => {
+        const open = mMenu.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open);
+        const spans = burger.querySelectorAll('span');
+        if (open) {
+          spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+          spans[1].style.opacity   = '0';
+          spans[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+        } else {
+          spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+        }
+      });
+    }
+    window.closeMobileMenu = function() {
+      if (mMenu) mMenu.classList.remove('open');
+      if (burger) {
+        burger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+      }
+    };

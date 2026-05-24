@@ -44,7 +44,20 @@
         <span class="lang-en">En</span>
       </div>
     </div>
+  
+  <!-- Mobile burger button (visible on ≤768px) -->
+  <button class="nav-burger" id="nav-burger" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
   </nav>
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about"     onclick="closeMobileMenu()">О нас</a>
+    <a href="#services"  onclick="closeMobileMenu()">Услуги</a>
+    <a href="#portfolio" onclick="closeMobileMenu()">Портфолио</a>
+    <a href="#reviews"   onclick="closeMobileMenu()">Отзывы</a>
+    <a href="#contact"   onclick="closeMobileMenu()">Контакты</a>
+  </div>
 
   <!-- ════════════════════════════════════════════
        HERO
