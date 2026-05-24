@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARITET EVENTS — Деловой партнёр в искусстве мероприятий</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,700;0,900;1,700;1,900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0c0818;
+      color: #fff;
+      font-family: 'Roboto', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Purple aurora glow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 64% at 16% 62%, rgba(52,18,160,0.54) 0%, rgba(34,10,105,0.28) 52%, transparent 80%),
+        radial-gradient(ellipse 38% 46% at 3% 30%, rgba(74,28,188,0.38) 0%, transparent 58%),
+        radial-gradient(ellipse 28% 26% at 52% 82%, rgba(90,34,168,0.20) 0%, transparent 66%),
+        radial-gradient(ellipse 20% 20% at 80% 20%, rgba(40,15,100,0.12) 0%, transparent 70%);
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ──────────────── NAVBAR ──────────────── */
+    .navbar {
+      display: flex;
+      align-items: center;
+      padding: 0 44px;
+      height: 62px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      margin-right: 72px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon { flex-shrink: 0; }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo-paritet {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .logo-events {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: rgba(255,255,255,0.58);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 38px;
+    }
+
+    .nav-link {
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.80);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Social icons */
+    .si {
+      width: 27px;
+      height: 27px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .si svg { width: 14px; height: 14px; fill: #fff; }
+
+    .si-vk  { background: #4a76a8; }
+    .si-tg  { background: #229ed9; }
+    .si-ig  { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 100%); }
+    .si-yt  { background: #dd0000; }
+    .si-rt  { background: #2b5eb3; }
+
+    .lang-sw {
+      display: flex;
+      align-items: center;
+      margin-left: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .lang-ru {
+      padding: 3px 8px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 4px;
+      color: #fff;
+    }
+
+    .lang-en {
+      padding: 3px 8px;
+      color: rgba(255,255,255,0.40);
+    }
+
+    /* ──────────────── HERO ──────────────── */
+    .hero {
+      flex: 1;
+      display: flex;
+      padding: 14px 44px 0;
+      gap: 22px;
+      min-height: 0;
+    }
+
+    /* LEFT: text block */
+    .hero-left {
+      flex: 0 0 62%;
+      display: flex;
+      flex-direction: column;
+      padding-top: 18px;
+      min-width: 0;
+    }
+
+    .hero-title {
+      margin-bottom: 28px;
+    }
+
+    .ht {
+      display: block;
+      font-family: 'Roboto Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(40px, 5.4vw, 78px);
+      text-transform: uppercase;
+      line-height: 0.91;
+      letter-spacing: -0.018em;
+      color: #fff;
+      white-space: nowrap;
+      overflow: visible;
+    }
+
+    .ht-italic {
+      font-style: italic;
+      color: transparent;
+      background: linear-gradient(
+        90deg,
+        rgba(190,188,220,0.62) 0%,
+        rgba(155,152,195,0.48) 45%,
+        rgba(110,108,155,0.30) 85%,
+        rgba(75,72,118,0.18) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 26px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+      padding-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-r { background: #e53030; }
+    .dot-o { background: #ff6a00; }
+
+    .dot {
+      animation: dot-pulse 2.2s ease-in-out infinite;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes dot-pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(229, 48, 48, 0);
+      }
+      40% {
+        transform: scale(1.45);
+        opacity: 1;
+        box-shadow: 0 0 0 5px rgba(229, 48, 48, 0.18);
+      }
+      60% {
+        transform: scale(1.2);
+        opacity: 0.85;
+        box-shadow: 0 0 0 8px rgba(229, 48, 48, 0);
+      }
+    }
+
+    .dot-o {
+      animation-name: dot-pulse-o;
+    }
+
+    @keyframes dot-pulse-o {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(255, 106, 0, 0);
+      }
+      40% {
+        transform: scale(1.45);
+        opacity: 1;
+        box-shadow: 0 0 0 5px rgba(255, 106, 0, 0.18);
+      }
+      60% {
+        transform: scale(1.2);
+        opacity: 0.85;
+        box-shadow: 0 0 0 8px rgba(255, 106, 0, 0);
+      }
+    }
+
+    .sub-text {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .sub-text u { text-decoration: underline; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 44px;
+      border: 2px solid rgba(220, 60, 30, 0.65);
+      border-radius: 40px;
+      background: transparent;
+      color: #e84422;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      width: fit-content;
+      font-family: 'Roboto', sans-serif;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.18s;
+    }
+
+    .cta-btn:hover {
+      border-color: rgba(220, 60, 30, 0.90);
+      background: rgba(220, 60, 30, 0.07);
+      box-shadow: 0 0 24px rgba(220,60,30,0.22);
+      transform: translateY(-2px);
+    }
+
+    /* RIGHT: photo grid */
+    .hero-right {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      grid-template-rows: 1fr 1.18fr auto;
+      gap: 9px;
+      overflow: hidden;
+      align-content: start;
+      min-height: 0;
+    }
+
+    .pc {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      background: #141024;
+    }
+
+    /* Stat card */
+    .stat-card {
+      background: #1c1436;
+      border-radius: 14px;
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .sc-num {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 52px;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .sc-label {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.52);
+      text-transform: uppercase;
+      margin-top: 5px;
+      line-height: 1.7;
+    }
+
+    /* Video card */
+    .vid-card {
+      background: linear-gradient(148deg, #1c0f09 0%, #281b10 55%, #1a1216 100%);
+    }
+
+    /* Performer silhouettes – suggested with light leak */
+    .vid-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70%;
+      background: linear-gradient(
+        to top,
+        rgba(255, 210, 160, 0.06) 0%,
+        transparent 100%
+      );
+    }
+
+    .vid-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.03) 20%,
+        rgba(255,200,120,0.04) 60%,
+        transparent 100%
+      );
+    }
+
+    .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .play-btn::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-left: 14px solid rgba(255, 255, 255, 0.88);
+      margin-left: 4px;
+    }
+
+    /* Event photo (warm, New Year) */
+    .evt-card {
+      background: linear-gradient(148deg, #1e1406 0%, #2e2008 38%, #1e1608 72%, #100e07 100%);
+    }
+
+    .evt-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 65% at 42% 52%, rgba(255, 148, 42, 0.10) 0%, transparent 80%),
+        radial-gradient(ellipse 30% 30% at 20% 80%, rgba(255, 180, 60, 0.06) 0%, transparent 70%);
+    }
+
+    /* Rodina card */
+    .rod-card {
+      background: linear-gradient(148deg, #0e0e1c 0%, #181228 72%, #121020 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .rod-text {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.76);
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.55;
+    }
+
+    /* Watch all link */
+    .watch-all {
+      grid-column: 1 / 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 2px;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 10px;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .watch-all:hover { color: rgba(255, 255, 255, 0.80); }
+
+    /* ──────────────── STATS BAR ──────────────── */
+    .stats-bar {
+      display: flex;
+      align-items: flex-start;
+      padding: 16px 44px;
+      gap: 0;
+      flex-shrink: 0;
+    }
+
+    .stat-item {
+      padding-right: 52px;
+      flex-shrink: 0;
+    }
+
+    .stat-val {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 46px;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .stat-desc {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.42);
+      text-transform: uppercase;
+      margin-top: 4px;
+      line-height: 1.75;
+    }
+
+    /* ──────────────── ENTRANCE ANIMATIONS ──────────────── */
+
+    /* Navbar slides down */
+    .navbar {
+      animation: nav-drop 0.7s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @keyframes nav-drop {
+      from { transform: translateY(-100%); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    /* Hero title lines slide in from left, staggered */
+    .ht:nth-child(1) { animation: line-in 0.75s 0.15s cubic-bezier(0.22,1,0.36,1) both; }
+    .ht:nth-child(2) { animation: line-in 0.75s 0.28s cubic-bezier(0.22,1,0.36,1) both; }
+    .ht:nth-child(3) { animation: line-in 0.75s 0.42s cubic-bezier(0.22,1,0.36,1) both; }
+    @keyframes line-in {
+      from { transform: translateX(-52px); opacity: 0; }
+      to   { transform: translateX(0);      opacity: 1; }
+    }
+
+    /* Subtitle + CTA fade up */
+    .hero-sub  { animation: fade-up 0.7s 0.62s cubic-bezier(0.22,1,0.36,1) both; }
+    .cta-btn   { animation: fade-up 0.7s 0.78s cubic-bezier(0.22,1,0.36,1) both; }
+    @keyframes fade-up {
+      from { transform: translateY(18px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    /* Grid cards fade + scale in, staggered */
+    .stat-card { animation: card-in 0.65s 0.35s cubic-bezier(0.22,1,0.36,1) both; }
+    .vid-card  { animation: card-in 0.65s 0.48s cubic-bezier(0.22,1,0.36,1) both; }
+    .evt-card  { animation: card-in 0.65s 0.60s cubic-bezier(0.22,1,0.36,1) both; }
+    .rod-card  { animation: card-in 0.65s 0.72s cubic-bezier(0.22,1,0.36,1) both; }
+    @keyframes card-in {
+      from { transform: translateY(24px) scale(0.96); opacity: 0; }
+      to   { transform: translateY(0)    scale(1);    opacity: 1; }
+    }
+
+    /* Stats bar items count in */
+    .stats-bar { animation: fade-up 0.6s 0.85s cubic-bezier(0.22,1,0.36,1) both; }
+
+    /* ──────────────── IDLE ANIMATIONS ──────────────── */
+
+    /* Aurora glow slowly breathes */
+    body::before {
+      animation: aurora-breathe 9s ease-in-out infinite alternate;
+    }
+    @keyframes aurora-breathe {
+      0%   { opacity: 1;    transform: scale(1);    }
+      50%  { opacity: 0.82; transform: scale(1.04); }
+      100% { opacity: 1,    transform: scale(1);    }
+    }
+
+    /* Play button pulses */
+    .play-btn {
+      animation: play-pulse 2.8s ease-in-out infinite;
+    }
+    @keyframes play-pulse {
+      0%, 100% { box-shadow: 0 0 0 0   rgba(255,255,255,0.18); }
+      50%       { box-shadow: 0 0 0 10px rgba(255,255,255,0);    }
+    }
+
+    /* sc-num subtle shimmer */
+    .sc-num {
+      animation: shimmer 5s ease-in-out infinite;
+      background: linear-gradient(90deg, #fff 30%, rgba(200,160,60,0.9) 50%, #fff 70%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    /* ──────────────── HOVER ANIMATIONS ──────────────── */
+
+    /* Cards lift on hover */
+    .pc, .stat-card {
+      transition: transform 0.32s cubic-bezier(0.22,1,0.36,1),
+                  box-shadow 0.32s cubic-bezier(0.22,1,0.36,1);
+    }
+    .pc:hover, .stat-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.38);
+    }
+
+    /* CTA button glows on hover */
+    .cta-btn {
+      transition: border-color 0.25s, background 0.25s, box-shadow 0.25s, transform 0.18s;
+    }
+    .cta-btn:hover {
+      border-color: rgba(240,78,36,0.75);
+      background: rgba(14,8,28,0.90);
+      box-shadow: 0 0 22px rgba(255,84,34,0.28), 0 0 6px rgba(255,84,34,0.16);
+      transform: translateY(-1px);
+    }
+    .cta-btn:active { transform: translateY(0); }
+
+    /* Nav links underline sweep */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: rgba(255,255,255,0.55);
+      transition: width 0.25s cubic-bezier(0.22,1,0.36,1);
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { color: #fff; transition: color 0.2s; }
+
+    /* Social icons pop on hover */
+    .si { transition: transform 0.2s cubic-bezier(0.22,1,0.36,1); }
+    .si:hover { transform: scale(1.18) translateY(-2px); }
+
+    /* Watch all arrow bounces */
+    .watch-all {
+      transition: color 0.2s;
+    }
+    .watch-all:hover { color: rgba(255,255,255,0.90); }
+    .watch-all:hover span:first-child {
+      animation: arrow-bounce 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    @keyframes arrow-bounce {
+      0%   { transform: translateX(0); }
+      40%  { transform: translateX(5px); }
+      70%  { transform: translateX(-2px); }
+      100% { transform: translateX(0); }
+    }
+    .cat-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      overflow: hidden;
+      flex-shrink: 0;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .cat-track {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+      will-change: transform;
+    }
+
+    .cat-bar:hover .cat-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .cat-item {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.50);
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 0 18px;
+      cursor: pointer;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .cat-item:hover { color: rgba(255, 255, 255, 0.76); }
+
+    .cat-sep {
+      color: rgba(255, 255, 255, 0.18);
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ── NAVBAR ── -->
+    <nav class="navbar">
+      <a class="logo" href="#">
+        <!-- Bird/arrow logo approximation -->
+        <img src="assets/logo.png" width="42" height="38" style="object-fit:contain;flex-shrink:0;" alt="Paritet Events">
+        <div class="logo-text">
+          <span class="logo-paritet">Paritet</span>
+          <span class="logo-events">Events</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="#">портфолио</a>
+        <a class="nav-link" href="#">услуги</a>
+        <a class="nav-link" href="#">тимбилдинги</a>
+        <a class="nav-link" href="#">о нас</a>
+        <a class="nav-link" href="#">контакты</a>
+      </div>
+
+      <div class="nav-right">
+        <!-- VK -->
+        <div class="si si-vk">
+          <svg viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.298-1.257 1.352 1.44 1.838 2.172 2.159 2.172h2.43c.808 0 1.011-.414.666-.933-.397-.602-2.553-2.812-2.553-2.812s-.679-.79 0-1.575c1.338-1.543 2.514-3.17 2.514-3.17.642-.951.245-1.404-.609-1.404h-2.451c-.62 0-1.004.36-1.246.916-.246.563-.975 2.003-2.138 3.127-.413.39-.786.494-.973.494-.134 0-.33-.104-.33-.494V9.22c0-.692-.247-1.04-.787-1.04H9.926c-.409 0-.658.32-.658.636 0 .672.99.836.99 2.213v3.347c0 .84-.148 1.01-.469 1.01-.843 0-2.903-2.977-4.128-6.39C5.371 8.214 5.05 8 4.43 8H2.005c-.689 0-.83.327-.83.687 0 .729.843 4.335 3.915 9.107 2.05 3.17 4.929 4.888 7.554 4.888 1.569 0 1.769-.352 1.769-1.102v-1.88c0-.697.145-.835.749-.835z"/></svg>
+        </div>
+        <!-- Telegram -->
+        <div class="si si-tg">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </div>
+        <!-- Instagram -->
+        <div class="si si-ig">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <!-- YouTube -->
+        <div class="si si-yt">
+          <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </div>
+        <!-- Rutube -->
+        <div class="si si-rt">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4-3.5c0 .83-.67 1.5-1.5 1.5H13v-3h.5c.83 0 1.5.67 1.5 1.5v1zm0-4c0-.83.67-1.5 1.5-1.5S18 7.17 18 8v1c0 .83-.67 1.5-1.5 1.5S15 9.83 15 9V8z" fill="white"/></svg>
+        </div>
+
+        <div class="lang-sw">
+          <span class="lang-ru">РУ</span>
+          <span class="lang-en">En</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── HERO SECTION ── -->
+    <section class="hero">
+
+      <!-- Left: headline + subtitle + CTA -->
+      <div class="hero-left">
+        <div class="hero-title">
+          <span class="ht">Деловой партнер</span>
+          <span class="ht ht-italic">В искусстве</span>
+          <span class="ht">Мероприятий</span>
+        </div>
+
+        <div class="hero-sub">
+          <div class="dots">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-o"></div>
+          </div>
+          <p class="sub-text">
+            Событие не должно <u>вписываться в существующие рамки</u><br>
+            Вместе создаём неповторимый формат
+          </p>
+        </div>
+
+        <button class="cta-btn">Получить консультацию</button>
+      </div>
+
+      <!-- Right: mosaic photo grid -->
+      <div class="hero-right">
+
+        <!-- Row 1, col 1: 1247+ stat card -->
+        <div class="stat-card">
+          <div class="sc-num">1247+</div>
+          <div class="sc-label">Проектов<br>реализовано</div>
+        </div>
+
+        <!-- Row 1, col 2: video thumbnail -->
+        <div class="pc vid-card">
+          <div class="play-btn"></div>
+        </div>
+
+        <!-- Row 2, col 1: event photo (warm, New Year atmosphere) -->
+        <div class="pc evt-card"></div>
+
+        <!-- Row 2, col 2: Rodina Molodeet -->
+        <div class="pc rod-card">
+          <div class="rod-text">РОДИНА<br>МОЛОДЕЕТ</div>
+        </div>
+
+        <!-- Watch all link -->
+        <div class="watch-all">
+          <span>&#9658;</span>
+          <span>СМОТРЕТЬ ВСЕ</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── STATS BAR ── -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-val">26</div>
+        <div class="stat-desc">Лет<br>на рынке</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">1247+</div>
+        <div class="stat-desc">Мероприятий</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">ТОП 5</div>
+        <div class="stat-desc">Агентств<br>Санкт-Петербурга</div>
+      </div>
+    </div>
+
+    <!-- ── CATEGORY BAR / MARQUEE ── -->
+    <div class="cat-bar">
+      <div class="cat-track">
+        <!-- First copy -->
+        <span class="cat-item">Корпоративные мероприятия</span><span class="cat-sep">·</span>
+        <span class="cat-item">Тимбилдинг</span><span class="cat-sep">·</span>
+        <span class="cat-item">Деловые встречи</span><span class="cat-sep">·</span>
+        <span class="cat-item">Концерты</span><span class="cat-sep">·</span>
+        <span class="cat-item">Свадьбы</span><span class="cat-sep">·</span>
+        <span class="cat-item">Детские праздники</span><span class="cat-sep">·</span>
+        <span class="cat-item">Online-события</span><span class="cat-sep">·</span>
+        <span class="cat-item">Family Day</span><span class="cat-sep">·</span>
+        <span class="cat-item">Городские фестивали</span><span class="cat-sep">·</span>
+        <span class="cat-item">Букинг артистов</span><span class="cat-sep">·</span>
+        <!-- Duplicate copy for seamless loop -->
+        <span class="cat-item">Корпоративные мероприятия</span><span class="cat-sep">·</span>
+        <span class="cat-item">Тимбилдинг</span><span class="cat-sep">·</span>
+        <span class="cat-item">Деловые встречи</span><span class="cat-sep">·</span>
+        <span class="cat-item">Концерты</span><span class="cat-sep">·</span>
+        <span class="cat-item">Свадьбы</span><span class="cat-sep">·</span>
+        <span class="cat-item">Детские праздники</span><span class="cat-sep">·</span>
+        <span class="cat-item">Online-события</span><span class="cat-sep">·</span>
+        <span class="cat-item">Family Day</span><span class="cat-sep">·</span>
+        <span class="cat-item">Городские фестивали</span><span class="cat-sep">·</span>
+        <span class="cat-item">Букинг артистов</span><span class="cat-sep">·</span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

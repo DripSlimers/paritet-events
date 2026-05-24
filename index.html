@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paritet Events — Деловой партнёр в искусстве событий</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,700;0,900;1,700;1,900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Scroll progress + cursor + particles -->
+  <div id="scroll-bar"></div>
+  <div id="cursor-light"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════ -->
+  <nav class="navbar">
+    <a class="logo" href="#">
+      <img src="assets/logo.png" width="42" height="38" style="object-fit:contain;flex-shrink:0;" alt="Paritet Events">
+      <div class="logo-text">
+        <span class="logo-paritet">Paritet</span>
+        <span class="logo-events">Events</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#about">о нас</a>
+      <a class="nav-link" href="#services">услуги</a>
+      <a class="nav-link" href="#portfolio">портфолио</a>
+      <a class="nav-link" href="#reviews">отзывы</a>
+      <a class="nav-link" href="#contact">контакты</a>
+    </div>
+    <div class="nav-right">
+      <div class="si si-vk"><svg viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.298-1.257 1.352 1.44 1.838 2.172 2.159 2.172h2.43c.808 0 1.011-.414.666-.933-.397-.602-2.553-2.812-2.553-2.812s-.679-.79 0-1.575c1.338-1.543 2.514-3.17 2.514-3.17.642-.951.245-1.404-.609-1.404h-2.451c-.62 0-1.004.36-1.246.916-.246.563-.975 2.003-2.138 3.127-.413.39-.786.494-.973.494-.134 0-.33-.104-.33-.494V9.22c0-.692-.247-1.04-.787-1.04H9.926c-.409 0-.658.32-.658.636 0 .672.99.836.99 2.213v3.347c0 .84-.148 1.01-.469 1.01-.843 0-2.903-2.977-4.128-6.39C5.371 8.214 5.05 8 4.43 8H2.005c-.689 0-.83.327-.83.687 0 .729.843 4.335 3.915 9.107 2.05 3.17 4.929 4.888 7.554 4.888 1.569 0 1.769-.352 1.769-1.102v-1.88c0-.697.145-.835.749-.835z"/></svg></div>
+      <div class="si si-tg"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
+      <div class="si si-ig"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+      <div class="si si-yt"><svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></div>
+      <div class="lang-sw">
+        <span class="lang-ru">РУ</span>
+        <span class="lang-en">En</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+  <div style="position:relative;">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-title">
+          <span class="ht">Деловой партнер</span>
+          <span class="ht ht-italic">В искусстве</span>
+          <span class="ht">Мероприятий</span>
+        </div>
+        <div class="hero-sub">
+          <div class="dots">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-o"></div>
+          </div>
+          <p class="sub-text">
+            Событие не должно <u>вписываться в существующие рамки</u><br>
+            Вместе создаём неповторимый формат
+          </p>
+        </div>
+        <a href="#contact" class="hero-cta">Получить консультацию</a>
+      </div>
+      <div class="hero-right">
+        <div class="stat-card">
+          <div class="sc-num">1247+</div>
+          <div class="sc-label">Проектов<br>реализовано</div>
+        </div>
+        <div class="pc vid-card">
+          <div class="play-btn"></div>
+        </div>
+        <div class="pc evt-card"></div>
+        <div class="pc rod-card">
+          <div class="rod-text">РОДИНА<br>МОЛОДЕЕТ</div>
+        </div>
+        <div class="watch-all">
+          <span>&#9658;</span>
+          <span>СМОТРЕТЬ ВСЕ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- rotating badge -->
+    <div class="badge-wrap">
+      <svg class="badge-svg" viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Full circle path radius 92, starting from 12 o'clock -->
+          <path id="bp" d="M 105 13 A 92 92 0 1 1 104.9999 13"/>
+        </defs>
+
+        <!-- Outer ring -->
+        <circle cx="105" cy="105" r="103" fill="rgba(12,7,26,0.92)" stroke="rgba(200,160,48,0.30)" stroke-width="1.2"/>
+        <!-- Inner ring -->
+        <circle cx="105" cy="105" r="94" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.6"/>
+
+        <!-- Circular text — textLength forces full 360° coverage -->
+        <text fill="rgba(255,255,255,0.82)"
+              font-family="'Roboto',sans-serif"
+              font-size="10.5"
+              font-weight="400">
+          <textPath href="#bp"
+                    startOffset="0%"
+                    textLength="578"
+                    lengthAdjust="spacing">
+            · Оставить заявку · Оставить заявку · Оставить заявку ·
+          </textPath>
+        </text>
+
+        <!-- Logo image — counter-rotates to stay upright, centered at 105,105 -->
+        <g class="badge-logo-g">
+          <image href="assets/logo.png"
+                 x="72" y="75"
+                 width="66" height="60"
+                 preserveAspectRatio="xMidYMid meet"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- stats bar -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-val" data-count="26">26</div>
+      <div class="stat-desc">Лет<br>на рынке</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">1247+</div>
+      <div class="stat-desc">Мероприятий</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">ТОП 5</div>
+      <div class="stat-desc">Агентств<br>Санкт-Петербурга</div>
+    </div>
+  </div>
+
+  <!-- category marquee -->
+  <div class="cat-bar">
+    <div class="cat-track">
+      <span class="cat-item">Корпоративные мероприятия</span><span class="cat-sep">·</span>
+      <span class="cat-item">Тимбилдинг</span><span class="cat-sep">·</span>
+      <span class="cat-item">Деловые встречи</span><span class="cat-sep">·</span>
+      <span class="cat-item">Концерты</span><span class="cat-sep">·</span>
+      <span class="cat-item">Свадьбы</span><span class="cat-sep">·</span>
+      <span class="cat-item">Детские праздники</span><span class="cat-sep">·</span>
+      <span class="cat-item">Online-события</span><span class="cat-sep">·</span>
+      <span class="cat-item">Family Day</span><span class="cat-sep">·</span>
+      <span class="cat-item">Городские фестивали</span><span class="cat-sep">·</span>
+      <span class="cat-item">Букинг артистов</span><span class="cat-sep">·</span>
+      <span class="cat-item">Корпоративные мероприятия</span><span class="cat-sep">·</span>
+      <span class="cat-item">Тимбилдинг</span><span class="cat-sep">·</span>
+      <span class="cat-item">Деловые встречи</span><span class="cat-sep">·</span>
+      <span class="cat-item">Концерты</span><span class="cat-sep">·</span>
+      <span class="cat-item">Свадьбы</span><span class="cat-sep">·</span>
+      <span class="cat-item">Детские праздники</span><span class="cat-sep">·</span>
+      <span class="cat-item">Online-события</span><span class="cat-sep">·</span>
+      <span class="cat-item">Family Day</span><span class="cat-sep">·</span>
+      <span class="cat-item">Городские фестивали</span><span class="cat-sep">·</span>
+      <span class="cat-item">Букинг артистов</span><span class="cat-sep">·</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════════════ -->
+  <section id="about">
+    <div class="sec-num">01</div>
+    <div class="about-wrap">
+      <div>
+        <span class="sec-label reveal">О компании</span>
+        <h2 class="sec-title reveal reveal-d1">Партнёры<br>мировых<br>брендов</h2>
+        <p class="sec-desc reveal reveal-d2">
+          Уже более 26&nbsp;лет нашу команду объединяет стремление дарить людям радость. За годы продуктивной работы мы разработали сотни концепций и авторских форматов, создавая уникальные мероприятия для частных клиентов и компаний с мировым именем.
+        </p>
+        <p class="sec-desc reveal reveal-d3" style="margin-top:16px;">
+          В искусстве мероприятий нет места шаблонам&nbsp;— объединяя менеджмент и креатив, мы превращаем праздник в неповторимое произведение.
+        </p>
+        <a href="#contact" class="about-cta reveal reveal-d4">
+          О компании
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
+        </a>
+      </div>
+      <div class="about-visual reveal reveal-d2">
+        <div class="av-card warm">
+          <div>
+            <div class="av-num">26</div>
+            <div class="av-lbl">лет на рынке</div>
+          </div>
+        </div>
+        <div class="av-card cool">
+          <div>
+            <div class="av-num">500+</div>
+            <div class="av-lbl">корп. клиентов</div>
+          </div>
+        </div>
+        <div class="av-card mid">
+          <div>
+            <div class="av-num">ТОП&nbsp;5</div>
+            <div class="av-lbl">агентств СПб</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       CLIENT LOGOS
+  ════════════════════════════════════════════ -->
+  <div class="clients-strip">
+    <div class="clients-label reveal">Нам доверяют</div>
+    <div class="logo-track">
+      <span class="logo-client">Газпром</span>
+      <span class="logo-client">IKEA</span>
+      <span class="logo-client">Huawei</span>
+      <span class="logo-client">Auchan</span>
+      <span class="logo-client">Leroy&nbsp;Merlin</span>
+      <span class="logo-client">РЖД</span>
+      <span class="logo-client">ЛСР</span>
+      <span class="logo-client">Toyota&nbsp;Boshoku</span>
+      <span class="logo-client">Melon&nbsp;Fashion</span>
+      <span class="logo-client">JTI</span>
+      <span class="logo-client">RBI</span>
+      <span class="logo-client">Газпром</span>
+      <span class="logo-client">IKEA</span>
+      <span class="logo-client">Huawei</span>
+      <span class="logo-client">Auchan</span>
+      <span class="logo-client">Leroy&nbsp;Merlin</span>
+      <span class="logo-client">РЖД</span>
+      <span class="logo-client">ЛСР</span>
+      <span class="logo-client">Toyota&nbsp;Boshoku</span>
+      <span class="logo-client">Melon&nbsp;Fashion</span>
+      <span class="logo-client">JTI</span>
+      <span class="logo-client">RBI</span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SERVICES
+  ════════════════════════════════════════════ -->
+  <section id="services">
+    <div class="sec-num">02</div>
+    <span class="sec-label reveal">Что мы делаем</span>
+    <h2 class="sec-title reveal reveal-d1">Услуги</h2>
+    <p class="sec-desc reveal reveal-d2">Событие не должно вписываться в рамки — вместе мы можем создать новый неповторимый формат.</p>
+    <div class="services-grid">
+
+      <div class="svc-card reveal reveal-d1">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 20H3a2 2 0 01-2-2V7a2 2 0 012-2h2l2-3h6l2 3h2a2 2 0 012 2v11a2 2 0 01-2 2zm-7-3a4 4 0 100-8 4 4 0 000 8z"/></svg>
+        </div>
+        <div class="svc-name">Корпоративные<br>мероприятия</div>
+        <div class="svc-desc">Новогодние вечера, юбилеи компаний, выездные мероприятия, профессиональные праздники и&nbsp;Family Day.</div>
+        <ul class="svc-list">
+          <li>Новый год</li>
+          <li>Выездное мероприятие</li>
+          <li>Юбилей компании</li>
+          <li>Family Day</li>
+        </ul>
+        <div class="svc-more">Подробнее <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </div>
+
+      <div class="svc-card reveal reveal-d2">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75M9 7a4 4 0 110 8 4 4 0 010-8z"/></svg>
+        </div>
+        <div class="svc-name">Тимбилдинг</div>
+        <div class="svc-desc">Творческие, спортивные и&nbsp;приключенческие форматы для сплочения команды и развития корпоративной культуры.</div>
+        <ul class="svc-list">
+          <li>Творческий тимбилдинг</li>
+          <li>Выездной тимбилдинг</li>
+          <li>Приключенческий квест</li>
+          <li>Музыкальный тимбилдинг</li>
+        </ul>
+        <div class="svc-more">Подробнее <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </div>
+
+      <div class="svc-card reveal reveal-d3">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.67 19.79 19.79 0 01.11 1.05 2 2 0 012.11 3h3a2 2 0 012 1.72A12.84 12.84 0 007.5 9.17a2 2 0 01-.45 2.11L5.91 12.4a16 16 0 006.29 6.29l1.12-1.13a2 2 0 012.11-.45A12.84 12.84 0 0019.28 18a2 2 0 011.72 2z"/></svg>
+        </div>
+        <div class="svc-name">Деловые<br>мероприятия</div>
+        <div class="svc-desc">Конференции, форумы, презентации продуктов, деловой туризм и открытие объектов любого масштаба.</div>
+        <ul class="svc-list">
+          <li>Конференции и форумы</li>
+          <li>Деловой туризм</li>
+          <li>Презентация продукта</li>
+          <li>Городские мероприятия</li>
+        </ul>
+        <div class="svc-more">Подробнее <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </div>
+
+      <div class="svc-card reveal reveal-d4">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M6 21a3 3 0 100-6 3 3 0 000 6zm12-2a3 3 0 100-6 3 3 0 000 6z"/></svg>
+        </div>
+        <div class="svc-name">Концерты</div>
+        <div class="svc-desc">Организация городских концертов и&nbsp;фестивалей, букинг артистов, спонсорские и&nbsp;маркетинговые события.</div>
+        <ul class="svc-list">
+          <li>Городские концерты</li>
+          <li>Букинг артистов</li>
+          <li>Спонсорские концерты</li>
+          <li>Техническое сопровождение</li>
+        </ul>
+        <div class="svc-more">Подробнее <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </div>
+
+      <div class="svc-card reveal reveal-d5">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div class="svc-name">Частные<br>мероприятия</div>
+        <div class="svc-desc">Свадьбы, юбилеи, дни рождения и детские праздники с&nbsp;индивидуальным подходом к&nbsp;каждому гостю.</div>
+        <ul class="svc-list">
+          <li>Свадьбы</li>
+          <li>Юбилеи и дни рождения</li>
+          <li>Детские праздники</li>
+        </ul>
+        <div class="svc-more">Подробнее <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </div>
+
+      <div class="svc-card reveal reveal-d6">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 6l10.5 6L22 6M1 6a2 2 0 012-2h18a2 2 0 012 2M1 6v12a2 2 0 002 2h18a2 2 0 002-2V6"/></svg>
+        </div>
+        <div class="svc-name">Онлайн-<br>события</div>
+        <div class="svc-desc">Онлайн игры, квизы, корпоративное радио и&nbsp;праздники для распределённых команд по всей стране.</div>
+        <ul class="svc-list">
+          <li>Онлайн игры и квизы</li>
+          <li>Корпоративное радио</li>
+          <li>Онлайн праздники</li>
+          <li>Инносфера</li>
+        </ul>
+        <div class="svc-more">Подробнее <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════
+       PORTFOLIO
+  ════════════════════════════════════════════ -->
+  <section id="portfolio">
+    <div class="sec-num">03</div>
+    <div class="portfolio-header reveal">
+      <div>
+        <span class="sec-label">Последние проекты</span>
+        <h2 class="sec-title" style="margin-bottom:0;">Портфолио</h2>
+      </div>
+      <div class="portfolio-filter">
+        <button class="pf-btn active">Все</button>
+        <button class="pf-btn">Корпоративные</button>
+        <button class="pf-btn">Концерты</button>
+        <button class="pf-btn">Тимбилдинг</button>
+      </div>
+    </div>
+    <div class="portfolio-grid">
+
+      <div class="port-card reveal reveal-d1">
+        <div class="port-thumb-bg ratio-wide pth-1">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 30% 50%,rgba(80,30,180,0.35) 0%,transparent 70%);"></div>
+        </div>
+        <div class="port-glare"></div>
+        <div class="port-info">
+          <div class="port-cat">Концерты</div>
+          <div class="port-name">Концерт-признание «Муза. Век. Любовь» в&nbsp;БКЗ «Октябрьский»</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal reveal-d2">
+        <div class="port-thumb-bg ratio-sq pth-2">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 60% 40%,rgba(255,140,30,0.18) 0%,transparent 65%);"></div>
+        </div>
+        <div class="port-glare"></div>
+        <div class="port-info">
+          <div class="port-cat">Праздники</div>
+          <div class="port-name">Новогодние ёлки</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal reveal-d3">
+        <div class="port-thumb-bg ratio-sq pth-3">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 60%,rgba(30,120,200,0.18) 0%,transparent 70%);"></div>
+        </div>
+        <div class="port-glare"></div>
+        <div class="port-info">
+          <div class="port-cat">Корпоративные</div>
+          <div class="port-name">Мероприятие для компании «Химик»</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal reveal-d2">
+        <div class="port-thumb-bg ratio-sq pth-4">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 40% 50%,rgba(200,30,50,0.18) 0%,transparent 70%);"></div>
+        </div>
+        <div class="port-glare"></div>
+        <div class="port-info">
+          <div class="port-cat">Концерты</div>
+          <div class="port-name">80 лет Победы в&nbsp;БКЗ «Октябрьский»</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal reveal-d3">
+        <div class="port-thumb-bg ratio-sq pth-5">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 60% 40%,rgba(30,180,80,0.15) 0%,transparent 70%);"></div>
+        </div>
+        <div class="port-glare"></div>
+        <div class="port-info">
+          <div class="port-cat">Тимбилдинг</div>
+          <div class="port-name">Спортивное для Marling и&nbsp;N51</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal reveal-d4">
+        <div class="port-thumb-bg ratio-sq pth-6">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 50% 50%,rgba(150,30,180,0.18) 0%,transparent 70%);"></div>
+        </div>
+        <div class="port-glare"></div>
+        <div class="port-info">
+          <div class="port-cat">Праздники</div>
+          <div class="port-name">Ежегодные праздники во&nbsp;дворах ЖК</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="port-all-link reveal">
+      <span>&#9658;</span>
+      <span>Смотреть все проекты</span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════
+       REVIEWS
+  ════════════════════════════════════════════ -->
+  <section id="reviews" class="reviews-bg">
+    <div class="sec-num">04</div>
+    <span class="sec-label reveal">Что говорят клиенты</span>
+    <h2 class="sec-title reveal reveal-d1">Отзывы</h2>
+    <div class="reviews-scroll">
+
+      <div class="rev-card reveal reveal-d1">
+        <span class="rev-quote">"</span>
+        <p class="rev-text">Профессиональный подход, ответственность, внимание к интересам нашей компании доставил максимум удовольствия нашему коллективу. Особо хочется отметить высокие стандарты организации.</p>
+        <div class="rev-logo">Роскар</div>
+        <div class="rev-year">Юбилейный концерт, 45 лет</div>
+      </div>
+
+      <div class="rev-card reveal reveal-d2">
+        <span class="rev-quote">"</span>
+        <p class="rev-text">Особую благодарность выражаем за креативный подход к организации программы, за чёткость в работе, а также за отличный выбор всех составляющих праздника.</p>
+        <div class="rev-logo">RBI</div>
+        <div class="rev-year">Корпоративное мероприятие</div>
+      </div>
+
+      <div class="rev-card reveal reveal-d3">
+        <span class="rev-quote">"</span>
+        <p class="rev-text">Благодарим за профессионализм, быстрое реагирование в нестандартных ситуациях, креативность и желание идти навстречу. Корпоративное мероприятие оставило только хорошие впечатления.</p>
+        <div class="rev-logo">Toyota Boshoku</div>
+        <div class="rev-year">Новогоднее мероприятие 2017</div>
+      </div>
+
+      <div class="rev-card reveal reveal-d2">
+        <span class="rev-quote">"</span>
+        <p class="rev-text">Партнёрские отношения между нашими компаниями длятся уже более 4-х лет. Центр «Паритет» неоднократно оказывал неоценимую помощь в организации корпоративных и спортивных мероприятий.</p>
+        <div class="rev-logo">Компьютерный мир</div>
+        <div class="rev-year">Долгосрочное партнёрство</div>
+      </div>
+
+      <div class="rev-card reveal reveal-d3">
+        <span class="rev-quote">"</span>
+        <p class="rev-text">Были идеально подобраны место проведения, ведущий и другие не менее значимые детали, которые создали приятную атмосферу вечера. Слаженная работа команды на высоте.</p>
+        <div class="rev-logo">Обит</div>
+        <div class="rev-year">День рождения компании</div>
+      </div>
+
+      <div class="rev-card reveal reveal-d4">
+        <span class="rev-quote">"</span>
+        <p class="rev-text">Профессиональный подход к содержанию юбилейного вечера, тщательная подготовка и блестящая реализация задуманного не оставили повода усомниться в профессионализме команды.</p>
+        <div class="rev-logo">ЛКХ им. Кирова</div>
+        <div class="rev-year">Юбилей 75 лет</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════
+       CTA / CONTACT
+  ════════════════════════════════════════════ -->
+  <section id="contact" class="cta-section">
+    <span class="sec-label reveal" style="display:block;margin-bottom:16px;">Начнём планировать?</span>
+    <div class="cta-big reveal reveal-d1">
+      Напишите нам —<br>
+      <span>сделаем незабываемо</span>
+    </div>
+    <p class="cta-desc reveal reveal-d2">
+      Напишите нам в WhatsApp или Telegram, или просто позвоните — обсудим ваш проект.
+    </p>
+    <div class="cta-actions reveal reveal-d3">
+      <a href="https://wa.me/79219519282" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://t.me/paritetevents" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Telegram
+      </a>
+      <a href="tel:+79214102121" class="btn-secondary">+7&nbsp;(921)&nbsp;410-21-21</a>
+    </div>
+
+    <div class="contacts-grid reveal reveal-d4">
+      <div class="ct-block">
+        <span class="ct-lbl">Адрес</span>
+        <span class="ct-val">Санкт-Петербург<br>Невский проспект, 109, офис 27</span>
+      </div>
+      <div class="ct-block">
+        <span class="ct-lbl">Телефон</span>
+        <span class="ct-val">
+          <a href="tel:+79214102121">+7 (921) 410-21-21</a><br>
+          <a href="tel:+79219519282">+7 (921) 951-92-82</a>
+        </span>
+      </div>
+      <div class="ct-block">
+        <span class="ct-lbl">Email</span>
+        <span class="ct-val">
+          <a href="mailto:info@party-paritet.com">info@party-paritet.com</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-logo">
+      <img src="assets/logo.png" class="footer-bird" alt="Paritet Events">
+      <div class="logo-text" style="margin-left:8px;">
+        <span class="logo-paritet">Paritet Events</span>
+        <span class="logo-events">© 2000–2026</span>
+      </div>
+    </div>
+    <div class="footer-copy">
+      Организация и проведение праздничных мероприятий<br>в Санкт-Петербурге
+    </div>
+    <div class="footer-links">
+      <div class="si si-vk" style="width:28px;height:28px;"><svg viewBox="0 0 24 24"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.298-1.257 1.352 1.44 1.838 2.172 2.159 2.172h2.43c.808 0 1.011-.414.666-.933-.397-.602-2.553-2.812-2.553-2.812s-.679-.79 0-1.575c1.338-1.543 2.514-3.17 2.514-3.17.642-.951.245-1.404-.609-1.404h-2.451c-.62 0-1.004.36-1.246.916-.246.563-.975 2.003-2.138 3.127-.413.39-.786.494-.973.494-.134 0-.33-.104-.33-.494V9.22c0-.692-.247-1.04-.787-1.04H9.926c-.409 0-.658.32-.658.636 0 .672.99.836.99 2.213v3.347c0 .84-.148 1.01-.469 1.01-.843 0-2.903-2.977-4.128-6.39C5.371 8.214 5.05 8 4.43 8H2.005c-.689 0-.83.327-.83.687 0 .729.843 4.335 3.915 9.107 2.05 3.17 4.929 4.888 7.554 4.888 1.569 0 1.769-.352 1.769-1.102v-1.88c0-.697.145-.835.749-.835z" fill="white"/></svg></div>
+      <div class="si si-yt" style="width:28px;height:28px;"><svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z" fill="white"/></svg></div>
+    </div>
+  </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
